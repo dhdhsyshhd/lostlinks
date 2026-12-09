@@ -6,6 +6,9 @@ LostLink helps students and campus staff recover lost items through a single foc
 
 It runs **100% offline/keyless in Demo Mode** using precomputed vision attributes, deterministic weighted matching, blind ownership verification, rule-based fraud checks, and Web Crypto HMAC-SHA256 QR tokens persisted to `localStorage`.
 
+- **Live Demo (Vercel)**: https://lostlinks-faxd.vercel.app/
+- **GitHub Repository**: https://github.com/dhdhsyshhd/lostlinks
+
 ---
 
 ## Quick Setup
@@ -39,8 +42,8 @@ Demo mode requires **no API keys**. If you deploy with a serverless runtime (suc
 ## 60-Second Hackathon Demo Script
 
 1. **Seed & Prepare**: On **Home**, click **Run Demo**. This seeds 12 campus found items and pre-fills the prepared lost report (*Black leather wallet with red sticker*, lost at the **Library**).
-2. **Report Lost**: Review the prepared details (including the private unique mark *"Embossed initials M.P."*) and click **Find Matches**.
-3. **Matches & Agent Trace**: Inspect the **91% Match strength (AI estimate)** candidate, its explainable reasons (*Same color: black, red*, *Matching brand: Fossil*, *Same zone: Library*, *Found 3 hours after loss*), and the **AI Agent Pipeline Trace** panel.
+2. **Report Lost**: Review the prepared details (including the private unique mark *"Embossed initials M.P."*) and click **Submit & Find Matches** (or **Submit** to view the card immediately under **Recently Reported Lost Items** on **Home**).
+3. **Matches & Agent Trace**: Inspect the **92% Match strength (AI estimate)** candidate, its explainable reasons (*Same color: black, red*, *Matching brand: Fossil*, *Same zone: Library*, *Found 3 hours after loss*), and the **AI Agent Pipeline Trace** panel.
 4. **Claim & Blind Verification**: Click **Claim this item**, answer the 3 non-hinting ownership questions (e.g., `M.P.`, `green transit card and coffee punch card`, `twenty dollar bill`), and submit. The student sees only **"Submitted for review."**
 5. **Admin Review**: Switch role to **Admin** at the top and open **Admin**. Inspect both photos, match reasons, verification counts, private cross-check marks, and **Fraud check: No flags**. Click **Approve Handover**.
 6. **Notifications**: Check **Inbox** across roles to see simulated Email/SMS messages for match found, claim submitted, and QR ready.
