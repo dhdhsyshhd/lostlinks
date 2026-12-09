@@ -11,6 +11,31 @@ It runs **100% offline/keyless in Demo Mode** using precomputed vision attribute
 
 ---
 
+## Website Overview
+
+### Tech Stack
+- **Frontend**: Vite + React 19 + TypeScript + Tailwind CSS v4 + Lucide Icons + `qrcode`
+- **Persistence**: Client-side `localStorage` store (`src/lib/store.tsx`) so state and uploaded photos survive refreshes
+- **Security & Privacy**: Canvas-based EXIF/GPS stripping (`src/lib/exif.ts`) + Web Crypto HMAC-SHA256 QR token signing (`src/lib/crypto.ts`)
+- **Hosting**: Vercel (`vercel.json`) with optional serverless Gemini Vision (`api/analyze-image.ts`)
+
+### Roles (Top Role Switcher, No Login Required)
+- **Student** (*Maya Patel*): Reports lost items, views matches, answers ownership questions, and views approved handover QR passes.
+- **Staff** (*Marcus Chen*): Logs found items with 2–3 hidden verification clues and completes desk handovers via QR token verification.
+- **Admin** (*Dr. Elena Vance*): Reviews verification counts, fraud flags, private cross-check marks, storage locations, audit logs, and approves or rejects claims.
+
+### Screens
+1. **Home** (`HomePage.tsx`): **I Lost Something**, **I Found Something**, **Run Demo**, live dashboard stats, **Recently Reported Lost Items** feed (with uploaded photos and **View Details** modal), **60-Second End-to-End Flow**, and **Found Inventory (Campus Zones)** (12 seeded campus items).
+2. **Report Lost Item** (`ReportLostPage.tsx`): Photo upload (mobile camera capture + EXIF/GPS strip), item name, category (including `Other`), description, campus zone, date lost, and optional private unique mark.
+3. **Report Found Item** (`ReportFoundPage.tsx`): Staff intake with desk (`Security Desk`, `Library Desk`, `Cafeteria Desk`), storage spot, and 2–3 hidden verification clues.
+4. **Matches** (`MatchesPage.tsx`): Side-by-side photos, top 3 candidates scoring >40% labeled *Match strength (AI estimate)*, explainable reasons, and **AI Agent Pipeline Trace**.
+5. **Verification** (`VerificationPage.tsx`): 2–3 non-hinting ownership questions; answers are scored privately and the student sees only *"Submitted for review."*
+6. **Admin Dashboard** (`AdminDashboardPage.tsx`): `Pending Review`, `Approved`, `Returned`, and `Archived` tabs; Approve/Reject/Request More Info actions; editable storage location; **Run expiry check** (>7d reminders, >30d archive); and audit logs.
+7. **Handover** (`HandoverPage.tsx`): Student QR code with 15-minute countdown + copyable HMAC-SHA256 token; Staff **Scan or paste code** validator that marks cases `Returned` and rejects token reuse.
+8. **Inbox** (`NotificationsPage.tsx`): Role-specific simulated Email & SMS notifications.
+
+---
+
 ## Quick Setup
 
 ```bash
